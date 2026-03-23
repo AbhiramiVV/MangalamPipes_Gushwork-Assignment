@@ -1,19 +1,19 @@
-/* Global Styles */
+/* Global Design Variables and Theme */
 :root {
     --primary-blue: #2B3990;
     --secondary-blue: #e0f0ff;
     --text-dark: #333;
     --text-light: #666;
-    --text-black: ##0D0D0D:
+    --text-black: #0D0D0D;
     --border-light: #e0e0e0;
     --border-grey: #CFD1D4;
-    /* --background-light: url('./Asset/background.png'); #f8f8f8cf; */
     --tag-yellow: #FEF3C7;
     --white: #ffffff;
     --shadow-light: rgba(0, 0, 0, 0.05);
   }
   
-  * {
+/* Baseline Document Reset */
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -56,13 +56,13 @@
     }
   }
   
-  /* Header */
-  .header {
+/* Main Navigation Component */
+.header {
     background-color: var(--white);
     padding: 20px 0;
     border-bottom: 1px solid var(--border-light);
-    position: relative; /* For initial positioning */
-    z-index: 1000; /* Ensure it's above other content */
+    position: relative; 
+    z-index: 1000; 
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   }
   
@@ -200,8 +200,8 @@
     transform: translateY(-100%);
   }
   
-  /* Main Content */
-  .main-content {
+/* Content Page Layout Basics */
+.main-content {
     padding: 30px 0 20px;
   }
   
@@ -225,7 +225,8 @@
     color: var(--text-dark);
   }
   
-  .product-detail-section {
+/* Product Details Grid Section */
+.product-detail-section {
     display: flex;
     gap: 60px;
     background-color: transparent;
@@ -322,14 +323,14 @@
 
   }
   
-  /* Product Image Carousel */
-  .product-image-carousel {
+/* Image Showcase Component */
+.product-image-carousel {
     flex: 1;
     max-width: 500px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    position: relative; /* For zoom preview positioning */
+    position: relative; 
   }
   
   .main-image-container {

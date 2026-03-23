@@ -1,25 +1,27 @@
 
+// Main initialization on DOM Content Loaded
 document.addEventListener("DOMContentLoaded", () => {
   // --- Sticky Header Functionality ---
   const header = document.querySelector(".header")
   let lastScrollY = window.scrollY
-  const headerHeight = header.offsetHeight // Get initial header height
+  const firstFoldThreshold = 600 // "appears when scrolling beyond the first fold"
 
   window.addEventListener("scroll", () => {
     const currentScrollY = window.scrollY
 
-    if (currentScrollY > headerHeight) {
-      // Only apply sticky behavior after scrolling past initial header
+    if (currentScrollY > firstFoldThreshold) {
       header.classList.add("sticky")
+      
+      // Implement: "The header should disappear when scrolling back up"
       if (currentScrollY > lastScrollY) {
-        // Scrolling down
-        header.classList.add("sticky-hidden")
-      } else {
-        // Scrolling up
+        // Scrolling down - Show the sticky header
         header.classList.remove("sticky-hidden")
+      } else {
+        // Scrolling up - Disappear (hide) the sticky header
+        header.classList.add("sticky-hidden")
       }
     } else {
-      // At the top of the page or within the initial header height
+      // Within the first fold or at the top - Reset to default
       header.classList.remove("sticky")
       header.classList.remove("sticky-hidden")
     }
@@ -27,6 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
   // --- Mobile Menu Toggle ---
+  // Toggles the mobile navigation list visibility
   const menuToggle = document.querySelector(".menu-toggle")
   const navList = document.querySelector(".nav-list")
 
@@ -35,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
   // --- Dropdown Menu Functionality ---
+  // Manages top-level navigation dropdown menus
   const dropdownToggle = document.querySelector(".dropdown-toggle")
   const dropdownMenu = document.querySelector(".dropdown-menu")
 
@@ -52,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
   // --- Image Carousel Functionality ---
+  // Manages local product image thumbnails and main image switching
   const mainProductImage = document.querySelector(".main-product-image")
   const thumbnails = document.querySelectorAll(".thumbnail")
   const leftArrow = document.querySelector(".left-arrow")
@@ -84,28 +89,43 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initialize with the first image as active
   updateMainImage(0)
 
-  // Thumbnail click handler
+  // --- Image Zoom Functionality for Main Image ---
+  mainProductImage.addEventListener("mousemove", (e) => {
+    const { left, top, width, height } = mainProductImage.getBoundingClientRect()
+    const x = ((e.clientX - left) / width) * 100
+    const y = ((e.clientY - top) / height) * 100
+
+    // Set preview window background and position
+    thumbnailZoomPreview.style.display = "block"
+    thumbnailZoomPreview.style.backgroundImage = `url(${mainProductImage.src})`
+    thumbnailZoomPreview.style.backgroundSize = "250%" // Zoom level
+    thumbnailZoomPreview.style.backgroundPosition = `${x}% ${y}%`
+    
+    // Position zoom preview next to cursor
+    // Offset slightly so cursor is still visible
+    thumbnailZoomPreview.style.top = `${e.clientY - top - 100}px` 
+    thumbnailZoomPreview.style.left = `${e.clientX - left + 30}px`
+    thumbnailZoomPreview.style.width = "180px"
+    thumbnailZoomPreview.style.height = "180px"
+    thumbnailZoomPreview.style.borderRadius = "50%" // Lens shape
+    thumbnailZoomPreview.style.boxShadow = "0 8px 32px rgba(0,0,0,0.2)"
+    thumbnailZoomPreview.style.zIndex = "100"
+    thumbnailZoomPreview.style.border = "3px solid #fff"
+  })
+
+  mainProductImage.addEventListener("mouseleave", () => {
+    thumbnailZoomPreview.style.display = "none"
+  })
+
+  // --- Thumbnail click handler ---
   thumbnails.forEach((thumbnail, index) => {
     thumbnail.addEventListener("click", () => {
       updateMainImage(index)
     })
 
-    // Thumbnail hover for zoom preview
-    thumbnail.addEventListener("mouseover", (e) => {
-      const thumbRect = thumbnail.getBoundingClientRect()
-      const carouselRect = document.querySelector(".product-image-carousel").getBoundingClientRect()
-
-      // Position the zoom preview relative to the carousel container
-      // Adjust top to be above the thumbnail, and left to be centered or slightly offset
-      thumbnailZoomPreview.style.top = `${thumbRect.top - carouselRect.top - thumbnailZoomPreview.offsetHeight - 10}px` // 10px above thumbnail
-      thumbnailZoomPreview.style.left = `${thumbRect.left - carouselRect.left + (thumbRect.width / 2) - thumbnailZoomPreview.offsetWidth / 2}px`
-
-      thumbnailZoomPreview.style.backgroundImage = `url(${imageSources[index]})`
-      thumbnailZoomPreview.style.display = "block"
-    })
-
-    thumbnail.addEventListener("mouseout", () => {
-      thumbnailZoomPreview.style.display = "none"
+    // Thumbnail hover for quick preview update (non-sticky zoom)
+    thumbnail.addEventListener("mouseover", () => {
+      // Just visually highlight thumbnail if needed, main zoom handled above
     })
   })
 
@@ -127,6 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 })
 
+// Handles responsive logo visibility based on window width
 function handleCompanyLogos() {
   const companyLogos = document.querySelector('.company-logos');
   const logoImages = companyLogos ? companyLogos.querySelectorAll('img') : [];
@@ -193,6 +214,7 @@ window.addEventListener('resize', () => {
 
 document.addEventListener("DOMContentLoaded", () => {
   // --- FAQ Functionality ---
+  // Manages accordion behavior for Frequently Asked Questions Section
   const faqItems = document.querySelectorAll(".faq-item")
 
   faqItems.forEach((item) => {
@@ -217,6 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
   })
 
   // --- Email Catalogue Functionality ---
+  // Validates email input and simulates catalogue request submission
   const emailInput = document.querySelector(".email-input")
   const sendButton = document.querySelector(".send-catalogue-btn")
 
@@ -260,6 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Applications Carousel Functionality ---
+  // Manages track-based sliding for the applications section cards
   const carouselTrack = document.querySelector(".carousel-track")
   const prevBtn = document.querySelector(".prev-btn")
   const nextBtn = document.querySelector(".next-btn")
@@ -314,6 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- Manufacturing Process Tabs ---
+  // Handles tab-based content switching for the manufacturing process section (Desktop)
   const tabButtons = document.querySelectorAll(".tab-btn")
   const tabContents = document.querySelectorAll(".tab-content")
 
@@ -504,6 +529,7 @@ document.addEventListener("DOMContentLoaded", () => {
 })
 
 
+// Class to manage the Manufacturing Process step-by-step carousel on Mobile/Tablet
 class ManufacturingCarousel {
   constructor() {
     this.currentSlide = 0;
